@@ -22,7 +22,7 @@ public class Controller {
         }
 
         Machine machine = Machine.from(input);
-
+        outputView.printCoins(machine.getCoins());
 
     }
 

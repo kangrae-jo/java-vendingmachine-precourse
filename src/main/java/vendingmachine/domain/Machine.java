@@ -31,4 +31,8 @@ public class Machine {
         return new Machine(Coin.generate(money), menus);
     }
 
+    public Map<Coin, Integer> getCoins() {
+        return coins;
+    }
+
 }

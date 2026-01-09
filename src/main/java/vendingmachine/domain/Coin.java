@@ -35,7 +35,7 @@ public enum Coin {
             int amount = Randoms.pickNumberInList(coins);
             Coin from = from(amount);
             if (money - from.amount >= 0) {
-                result.put(from, result.get(from));
+                result.put(from, result.get(from) + 1);
                 money -= from.amount;
             }
         }
@@ -50,6 +50,10 @@ public enum Coin {
             }
         }
         throw new IllegalArgumentException("없는 동전입니다.");
+    }
+
+    public int getAmount() {
+        return amount;
     }
 
 }
