@@ -11,6 +11,7 @@ public class Machine {
 
     private final Map<Coin, Integer> coins;
     private final Map<String, Map<Integer, Integer>> menus;
+    private int money;
 
     private Machine(Map<Coin, Integer> coins, Map<String, Map<Integer, Integer>> menus) {
         this.coins = coins;
@@ -29,6 +30,10 @@ public class Machine {
         menus.put("사이다", temp2);
 
         return new Machine(Coin.generate(money), menus);
+    }
+
+    public void postMoney(int money) {
+        this.money = money;
     }
 
     public Map<Coin, Integer> getCoins() {
