@@ -24,6 +24,22 @@ public class Controller {
         Machine machine = Machine.from(input);
         outputView.printCoins(machine.getCoins());
 
+        System.out.println("투입 금액입력하시오");
+        int money = Integer.parseInt(Console.readLine());
+        machine.postMoney(money);
+
+        while (true) {
+            try {
+                System.out.println("투입금액: " + machine.getMoney());
+                System.out.println("구매할 상품");
+                String a = Console.readLine();
+                machine.buy(a);
+            } catch (IllegalArgumentException e) {
+                System.out.println("잔돈");
+                outputView.printCoins(machine.getCoins());
+                return;
+            }
+        }
     }
 
 }

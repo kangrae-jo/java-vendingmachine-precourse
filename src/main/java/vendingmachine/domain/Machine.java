@@ -36,8 +36,22 @@ public class Machine {
         this.money = money;
     }
 
+    public void buy(String menu) {
+        Map<Integer, Integer> priceAndAmount = menus.get(menu);
+        for (Integer price : priceAndAmount.keySet()) {
+            if (money < price) {
+                throw new IllegalArgumentException();
+            }
+            money -= price;
+        }
+    }
+
     public Map<Coin, Integer> getCoins() {
         return coins;
+    }
+
+    public int getMoney() {
+        return money;
     }
 
 }
