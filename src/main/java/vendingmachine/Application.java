@@ -1,7 +1,15 @@
 package vendingmachine;
 
+
+import vendingmachine.config.AppConfig;
+import vendingmachine.controller.Controller;
+
 public class Application {
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        AppConfig appConfig = new AppConfig();
+        Controller controller = appConfig.controller();
+        controller.run();
     }
+
 }
